@@ -1,0 +1,38 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Java/Kotlin
+*.class
+
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.navigation/
+
+# Rust / cargo (engine + tools)
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Keystore — NEVER commit signing keys
+*.jks
+*.keystore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs / captures (verification harness output stays local unless anonymized)
+*.pcap
+*.log

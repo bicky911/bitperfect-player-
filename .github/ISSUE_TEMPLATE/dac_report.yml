@@ -1,0 +1,63 @@
+name: DAC report
+description: Report your phone x USB DAC / USB-C headphone combination (probed capabilities)
+labels: ["dac report", "compat data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! This creates a row in COMPATIBILITY.md. You don't need to code.
+        Tip: install [Bit-Perfect Audio Detector](https://github.com/branches78/Bit-Perfect-Audio-Detector) and run it with the DAC connected — its report answers most fields below.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model
+      placeholder: e.g. Samsung Galaxy S25 Ultra (SM-S938B)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Android version / One UI etc.
+      placeholder: e.g. Android 17 (API 37)
+    validations:
+      required: true
+  - type: input
+    id: dac
+    attributes:
+      label: USB audio device
+      placeholder: e.g. FiiO KA5 / generic USB-C earbuds
+    validations:
+      required: true
+  - type: dropdown
+    id: native-bp
+    attributes:
+      label: Does the detector app report native bit-perfect support (MIXER_BEHAVIOR_BIT_PERFECT)?
+      options:
+        - "Yes — supported"
+        - "No — all profiles DEFAULT"
+        - "Unknown / couldn't run the app"
+    validations:
+      required: true
+  - type: textarea
+    id: probe-output
+    attributes:
+      label: Probe output (paste here)
+      description: Detector app report, or `adb shell cat /proc/asound/card*/stream0` output. Raw text is perfect.
+      placeholder: Paste the full probe output…
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: playback
+    attributes:
+      label: Does USB audio playback work today, with any player?
+      description: e.g. works in UAPP / FiiO Music / system player; volume keys control DAC or not; glitches on rate switches…
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      placeholder: Weirdness, quirks, anything unexpected
+    validations:
+      required: false
