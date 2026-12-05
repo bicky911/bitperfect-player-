@@ -15,6 +15,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 ## Phase 1 — v0.1 tech preview (current, target: ~2 months)
 
 - [x] Gradle/Kotlin app shell (minSdk 29) + usbdac AAR wired in (2026-12-05: AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose; AAR wiring = `app/libs` auto-detect or GitHub Packages)
+- [x] USB enumeration + permission-flow UI (2026-12-05: live device list — vid:pid shown as the future quirk-DB key, UAC/HID tags, attach/detach handling, per-device grants)
 - [ ] Music library scan (FLAC/WAV, tags via JNI FLAC lib or ExoPlayer parsers)
 - [ ] PCM playback: 16/24/32-bit, all sample rates the DAC advertises
 - [ ] Per-track format switching with honest indicator (bit-perfect / resampled + why)
@@ -51,3 +52,4 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 | 2026-12-05 | v1 formats: PCM only (FLAC/WAV) | Smallest correct v1; DSD deferred to Phase 2. |
 | 2026-12-05 | Public repo from day one | Project homepage + immediate DAC reports. |
 | 2026-12-04 | Engine: usbdac (Route B, userspace UAC driver) | Founder's phone (SM-S938B): all mixer profiles DEFAULT → native bit-perfect (Route A) unavailable on Samsung. |
+| 2026-12-05 | USB device screen before playback | Grants are the gate for every Route B session; also the earliest honest-signal surface (UAC vs non-audio tagging). |

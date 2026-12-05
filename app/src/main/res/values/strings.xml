@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">BitPerfect Player</string>
+
+    <!-- USB device screen -->
+    <string name="devices_header">USB devices</string>
+    <string name="devices_hint">Grant access to the DAC you want to use. Grants last until the device is unplugged; audio devices are listed first.</string>
+    <string name="no_devices">No USB devices found. Plug in your DAC or USB-C earphones, then reopen the app.</string>
+    <string name="unknown_device">Unknown device</string>
+    <string name="tag_usb_audio">USB audio</string>
+    <string name="tag_hid_volume">HID volume</string>
+    <string name="tag_not_audio">Not an audio device</string>
+    <string name="grant_access">Grant access</string>
+    <string name="access_granted">Access granted</string>
+    <plurals name="interface_count">
+        <item quantity="one">%d interface</item>
+        <item quantity="other">%d interfaces</item>
+    </plurals>
 </resources>

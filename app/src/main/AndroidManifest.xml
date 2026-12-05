@@ -2,8 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Core feature: USB host mode. Not required=true so the app still installs
-         on devices/emulators without it; Route B simply has nothing to talk to.
-         Runtime USB permission requests land with the Phase 1 driver screen. -->
+         on devices/emulators without it; Route B simply has nothing to talk to. -->
     <uses-feature
         android:name="android.hardware.usb.host"
         android:required="false" />
@@ -17,11 +16,19 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Plugging in a USB device offers to open the app. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
         </activity>
     </application>
 
