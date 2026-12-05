@@ -13,6 +13,9 @@ build/
 app/build/
 local.properties
 
+# Kotlin build session data
+.kotlin/
+
 # Android Studio / IntelliJ
 *.iml
 .idea/

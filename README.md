@@ -2,13 +2,13 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%2010%2B-green.svg)](#requirements)
-[![Status: Phase 0](https://img.shields.io/badge/Status-Phase%200%20%7C%20Recon-blueviolet.svg)](ROADMAP.md)
+[![Status: Phase 1](https://img.shields.io/badge/Status-Phase%201%20%7C%20In%20progress-orange.svg)](ROADMAP.md)
 
 A free, open-source **bit-perfect music player for Android and USB DACs** — in the spirit of USB Audio Player PRO (UAPP), but community-built.
 
 It sends your music to a USB DAC **byte-for-byte identical to the file**: no resampling, no system mixer, no software volume, no DSP. What the DAC receives is exactly what you stored.
 
-> **Status: Phase 0 (recon & planning).** No app yet — this repository currently holds the roadmap, compatibility data, and issue tooling. First runnable tech preview is targeted for Phase 1. Watch the repo if you want to follow along.
+> **Status: Phase 1 (tech preview build-out).** The Gradle + Compose app shell with usbdac wiring is in the repo — see [Development setup](#development-setup-phase-1-skeleton). First USB-direct playback is the next milestone; watch the repo to follow along.
 
 ---
 
@@ -42,6 +42,35 @@ The driver claims the DAC's audio-streaming interface, negotiates the exact samp
 - Android 10+ (API 29+)
 - A **digital USB-C audio device** (DAC dongle or USB-C headphone with a built-in UAC chip)
 - FLAC / WAV files, PCM 16/24/32-bit (DSD in Phase 2)
+
+## Development setup (Phase 1 skeleton)
+
+The app shell builds with **Android Studio** (or plain Gradle). Toolchain: **AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose BOM 2026.12.00**, mirroring the setup usbdac itself builds with (AGP 9.x line, built-in Kotlin).
+
+1. **Requirements**: Android Studio (current stable), JDK 17, Android SDK Platform 37 — the IDE offers to install missing pieces on first sync.
+
+2. **One-time wrapper restore.** The Gradle wrapper JAR is intentionally not committed (binary, generated locally). After cloning:
+
+   ```sh
+   git clone https://github.com/bicky911/bitperfect-player-.git   # repo rename pending; old URLs redirect
+   cd bitperfect-player-
+   curl -L -o gradle/wrapper/gradle-wrapper.jar \
+        https://raw.githubusercontent.com/gradle/gradle/v9.6.0/gradle/wrapper/gradle-wrapper.jar
+   git add gradle/wrapper/gradle-wrapper.jar
+   git commit -m "build: commit gradle wrapper jar"
+   ```
+
+   (Alternative: run `gradle wrapper` once with any local Gradle.)
+
+3. **Open in Android Studio** → sync → Run ▶ on your phone. Command line: `./gradlew assembleDebug`, then install `app/build/outputs/apk/debug/app-debug.apk`.
+
+4. **Add the usbdac engine** (the shell builds without it; wire it before the Phase 1 driver code):
+   - **Local AAR (quick start)** — download `usbdac-0.2.6.aar` from the [usbdac v0.2.6 release](https://github.com/johnneerdael/usbdac/releases/tag/v0.2.6) into `app/libs/`. The build script detects and wires it automatically (see `app/build.gradle.kts`). Commit the file so the repo stays self-contained.
+   - **GitHub Packages (canonical, auto-updating)** — create a classic GitHub PAT with `read:packages`, put `gpr.user=<username>` and `gpr.token=<token>` into `~/.gradle/gradle.properties`, then uncomment the `maven.pkg.github.com` repository in `settings.gradle.kts` and the `implementation(libs.usbdac)` line in `app/build.gradle.kts`.
+
+5. **16 KB page-size**: `.so` files are packed uncompressed and page-aligned for 16 KB-page devices; usbdac's native libs are built with the NDK r28 line. On-device verification is a Phase 1 checklist item.
+
+If the Gradle sync fails, paste the error into an issue — the toolchain (AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose BOM 2026.12.00) is the machine-checked part of this skeleton.
 
 ## Roadmap
 
