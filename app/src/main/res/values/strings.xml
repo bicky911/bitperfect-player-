@@ -19,6 +19,7 @@
     <!-- Bottom navigation -->
     <string name="nav_devices">Devices</string>
     <string name="nav_library">Library</string>
+    <string name="nav_player">Player</string>
 
     <!-- Library screen -->
     <string name="library_header">Library</string>
@@ -31,9 +32,24 @@
     <string name="library_skipped_count">%d skipped</string>
     <string name="library_skipped_note">Skipped entries had unreadable headers or are float-PCM files; Phase 1 lists integer PCM only.</string>
     <string name="library_empty">No FLAC, WAV, or AIFF files found. Copy some over USB/MTP, then rescan.</string>
+    <string name="library_play_note">Tap a track to play it through the USB DAC — WAV today; FLAC and AIFF with the decoder milestone.</string>
     <string name="rescan">Rescan</string>
     <plurals name="track_count">
         <item quantity="one">%d track</item>
         <item quantity="other">%d tracks</item>
     </plurals>
+
+    <!-- Player screen -->
+    <string name="player_header">Playback</string>
+    <string name="player_idle_hint">Pick a WAV track on the Library tab. Playback goes straight to the DAC over a userspace USB Audio driver — no system mixer, no software volume. The DAC\'s own hardware volume appears below once a stream is open.</string>
+    <string name="player_opening">Opening the DAC</string>
+    <string name="player_failed_unknown">Playback failed.</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_resume">Resume</string>
+    <string name="player_stop">Stop</string>
+    <string name="player_ended">Track ended — pick another on the Library tab.</string>
+    <string name="player_volume">DAC volume (hardware)</string>
+    <string name="player_volume_none">No usable hardware volume — this DAC plays at its own fixed level.</string>
+    <string name="player_mute">Mute</string>
+    <string name="player_unmute">Unmute</string>
 </resources>
