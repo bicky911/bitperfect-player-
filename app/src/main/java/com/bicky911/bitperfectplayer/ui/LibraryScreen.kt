@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,12 +45,13 @@ import java.util.Locale
 
 /**
  * Phase 1 library screen: a MediaStore scan for FLAC/WAV/AIFF where every
- * sample-format fact is read from the file header itself. The play button
- * arrives with the PCM playback milestone — the point of this screen is
- * that the format truth is visible before playback exists.
+ * sample-format fact is read from the file header itself. Tapping a track
+ * hands it to the playback engine: WAV starts playing over the USB DAC;
+ * other containers surface the honest "decoder milestone" note on the
+ * player screen instead of a silent no-op.
  */
 @Composable
-fun LibraryScreen() {
+fun LibraryScreen(onPlayTrack: (ScannedTrack) -> Unit) {
     val context = LocalContext.current
     val scanner = remember(context) { LibraryScanner(context.applicationContext) }
 
@@ -124,6 +126,11 @@ fun LibraryScreen() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Text(
+                    text = stringResource(R.string.library_play_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 val tracks = scan?.tracks.orEmpty()
                 if (tracks.isEmpty()) {
                     Text(
@@ -134,7 +141,7 @@ fun LibraryScreen() {
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         itemsIndexed(tracks, key = { _, track -> track.id }) { index, track ->
                             Column(modifier = Modifier.fillMaxWidth()) {
-                                TrackRow(track)
+                                TrackRow(track = track, onClick = { onPlayTrack(track) })
                                 if (index < tracks.lastIndex) {
                                     HorizontalDivider()
                                 }
@@ -171,10 +178,11 @@ private fun PermissionCard(onGrant: () -> Unit) {
 }
 
 @Composable
-private fun TrackRow(track: ScannedTrack) {
+private fun TrackRow(track: ScannedTrack, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(onClick = onClick)
             .padding(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
