@@ -2,7 +2,7 @@
 
 Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 
-## Phase 0 — Recon & foundations (current)
+## Phase 0 — Recon & foundations
 
 - [x] Capability probe on the founder's phone (Sonic Probe report → COMPATIBILITY.md row 1)
 - [x] Confirm target hardware: Samsung SM-S938B (Android 17) + USB-C headphone (UAC, 44.1/48 kHz, 16/24-bit)
@@ -10,11 +10,11 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 - [ ] Acquire reference DAC dongle with rate display (FiiO KA5-class target)
 - [ ] Build & run usbdac validator app on real hardware
 - [ ] Kernel alt-settings dump via `adb shell cat /proc/asound/card*/stream0`
-- [ ] Project scaffold: this repo, issue forms, compatibility table
+- [x] Project scaffold: this repo, issue forms, compatibility table (2026-12-05)
 
-## Phase 1 — v0.1 tech preview (target: ~2 months)
+## Phase 1 — v0.1 tech preview (current, target: ~2 months)
 
-- [ ] Gradle/Kotlin app shell (minSdk 29) + usbdac AAR wired in
+- [x] Gradle/Kotlin app shell (minSdk 29) + usbdac AAR wired in (2026-12-05: AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose; AAR wiring = `app/libs` auto-detect or GitHub Packages)
 - [ ] Music library scan (FLAC/WAV, tags via JNI FLAC lib or ExoPlayer parsers)
 - [ ] PCM playback: 16/24/32-bit, all sample rates the DAC advertises
 - [ ] Per-track format switching with honest indicator (bit-perfect / resampled + why)
@@ -44,6 +44,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Toolchain: AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose BOM 2026.12.00 | Mirrors usbdac's proven AGP 9.x pattern (built-in Kotlin + compose plugin); AGP 9.5.3 officially supports API 37. |
 | 2026-12-05 | License: GPL-3.0-or-later | Building on usbdac (GPL-3.0); project not business. |
 | 2026-12-05 | No app store; GitHub Releases only | Free public project, no store gates, sideload audience self-selects. |
 | 2026-12-05 | minSdk 29 (Android 10) | Older USB host stacks multiply quirks for near-zero users. |
