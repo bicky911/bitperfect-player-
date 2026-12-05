@@ -15,4 +15,25 @@
         <item quantity="one">%d interface</item>
         <item quantity="other">%d interfaces</item>
     </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_devices">Devices</string>
+    <string name="nav_library">Library</string>
+
+    <!-- Library screen -->
+    <string name="library_header">Library</string>
+    <string name="library_hint">Lossless files on this device. Sample formats are read from each file header — the media scanner is not trusted for bit depth.</string>
+    <string name="library_permission_title">Audio access needed</string>
+    <string name="library_permission_rationale">The library lists audio files through Android\'s media store. Nothing leaves the device and no other file types are read.</string>
+    <string name="grant_audio_access">Allow audio access</string>
+    <string name="library_scanning">Scanning library…</string>
+    <string name="library_not_scanned_yet">Not scanned yet</string>
+    <string name="library_skipped_count">%d skipped</string>
+    <string name="library_skipped_note">Skipped entries had unreadable headers or are float-PCM files; Phase 1 lists integer PCM only.</string>
+    <string name="library_empty">No FLAC, WAV, or AIFF files found. Copy some over USB/MTP, then rescan.</string>
+    <string name="rescan">Rescan</string>
+    <plurals name="track_count">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
 </resources>

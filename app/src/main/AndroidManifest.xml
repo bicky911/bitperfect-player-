@@ -7,6 +7,14 @@
         android:name="android.hardware.usb.host"
         android:required="false" />
 
+    <!-- Library scan: audio files are read through the media store. API 33+
+         uses the granular READ_MEDIA_AUDIO; older installs fall back to
+         READ_EXTERNAL_STORAGE. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

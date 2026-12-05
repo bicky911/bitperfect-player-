@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -13,7 +12,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -28,20 +26,17 @@ import com.bicky911.bitperfectplayer.usb.UsbDeviceSummary
  * the user grants the app access to a DAC — the gate every later Route B
  * playback passes through. Honest by design: shows exactly what the bus
  * reports, including "not an audio device" for non-UAC hardware.
+ *
+ * Bus-watching (monitor start/stop) is owned by the app shell, so receivers
+ * keep running while the user is on other tabs.
  */
 @Composable
-fun BitPerfectApp(monitor: UsbDeviceMonitor) {
+fun DevicesScreen(monitor: UsbDeviceMonitor) {
     val devices by monitor.devices
-
-    DisposableEffect(monitor) {
-        monitor.start()
-        onDispose { monitor.stop() }
-    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .systemBarsPadding()
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
