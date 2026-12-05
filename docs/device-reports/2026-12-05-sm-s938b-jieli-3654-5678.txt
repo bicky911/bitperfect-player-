@@ -1,0 +1,167 @@
+SONIC PROBE — ANDROID USB AUDIO CAPABILITY REPORT
+Captured: 2026-12-05T00:25:46.399Z
+Manufacturer: samsung
+Model: SM-S938B
+Android: 17 (API 37)
+Build: CP2A.260605.016.S938BXXSEDZK4
+
+Media route lookup: available
+Media route query: Queried successfully; 1 device(s) returned
+Media route device IDs: 3926
+
+CONNECTED OUTPUTS
+
+Output 1: SM-S938B
+  Android device ID: 2
+  Android type: 1
+  USB audio output: no
+  Media route for USAGE_MEDIA: no
+  Sample rates: 48000 Hz
+  Encodings: PCM 16-bit (2)
+  Channel counts: 1
+  Channel masks: 0x00000004
+  Channel index masks: arbitrary (Android did not enumerate a fixed list)
+  Mixer profile query: Not a USB audio output
+
+Output 2: SM-S938B
+  Android device ID: 3
+  Android type: 2
+  USB audio output: no
+  Media route for USAGE_MEDIA: no
+  Sample rates: 48000 Hz
+  Encodings: PCM 16-bit (2)
+  Channel counts: 2
+  Channel masks: 0x0000000C
+  Channel index masks: arbitrary (Android did not enumerate a fixed list)
+  Mixer profile query: Not a USB audio output
+
+Output 3: SM-S938B
+  Android device ID: 15
+  Android type: 18
+  USB audio output: no
+  Media route for USAGE_MEDIA: no
+  Sample rates: 8000 Hz, 16000 Hz
+  Encodings: PCM 16-bit (2)
+  Channel counts: 1, 2
+  Channel masks: 0x00000004, 0x0000000C
+  Channel index masks: arbitrary (Android did not enumerate a fixed list)
+  Mixer profile query: Not a USB audio output
+
+Output 4: USB-Audio - USB Audio
+  Android device ID: 3926
+  Android type: 22
+  USB audio output: yes
+  Media route for USAGE_MEDIA: yes
+  Sample rates: 48000 Hz, 44100 Hz
+  Encodings: PCM 16-bit (2), PCM float (4), PCM 24-bit packed (21)
+  Channel counts: 2
+  Channel masks: 0x0000000C
+  Channel index masks: 0x00000003
+  Mixer profile query: Queried; Android returned 8 profile(s)
+    Profile 0:
+      Sample rate: 44100 Hz
+      Encoding: PCM 16-bit (2)
+      Channel mask: 0x0000000C
+      Channel index mask: 0x00000000
+      Mixer behavior: DEFAULT
+    Profile 1:
+      Sample rate: 44100 Hz
+      Encoding: PCM 16-bit (2)
+      Channel mask: 0x00000000
+      Channel index mask: 0x00000003
+      Mixer behavior: DEFAULT
+    Profile 2:
+      Sample rate: 48000 Hz
+      Encoding: PCM 16-bit (2)
+      Channel mask: 0x0000000C
+      Channel index mask: 0x00000000
+      Mixer behavior: DEFAULT
+    Profile 3:
+      Sample rate: 48000 Hz
+      Encoding: PCM 16-bit (2)
+      Channel mask: 0x00000000
+      Channel index mask: 0x00000003
+      Mixer behavior: DEFAULT
+    Profile 4:
+      Sample rate: 44100 Hz
+      Encoding: PCM 24-bit packed (21)
+      Channel mask: 0x0000000C
+      Channel index mask: 0x00000000
+      Mixer behavior: DEFAULT
+    Profile 5:
+      Sample rate: 44100 Hz
+      Encoding: PCM 24-bit packed (21)
+      Channel mask: 0x00000000
+      Channel index mask: 0x00000003
+      Mixer behavior: DEFAULT
+    Profile 6:
+      Sample rate: 48000 Hz
+      Encoding: PCM 24-bit packed (21)
+      Channel mask: 0x0000000C
+      Channel index mask: 0x00000000
+      Mixer behavior: DEFAULT
+    Profile 7:
+      Sample rate: 48000 Hz
+      Encoding: PCM 24-bit packed (21)
+      Channel mask: 0x00000000
+      Channel index mask: 0x00000003
+      Mixer behavior: DEFAULT
+
+PREFERRED MIXER REQUEST CHECK
+Device ID: 3926
+Profile index: 0
+Request accepted: true
+Read-back matched: true
+Preference cleared: true
+Result: Android accepted the preference and the read-back matched. This is configuration evidence only.
+
+VERIFICATION LIMITS
+Active stream: NOT TESTED
+Bit-perfect sample verification: NOT PERFORMED
+The audio section describes Android framework capability/configuration responses only.
+
+USB DESCRIPTOR INSPECTION
+VID:PID 3654:5678
+Manufacturer: JieLi Technology
+Product: USB Audio
+Android device class: 0x00 / subclass 0x00 / protocol 0x00
+Raw descriptor byte count: 294
+Descriptor parse status: OK
+USB version: 1.10
+Device descriptor VID:PID 3654:5678
+Device descriptor class: 0x00 / subclass 0x00 / protocol 0x00
+Device revision: 1.10
+Declared configurations: 1
+Configuration 1: 4 interface number(s), attributes 0x80, max-power field 25
+INTERFACES AND ALTERNATE SETTINGS
+  Interface 0, alternate setting 0: AudioControl (class 0x01, subclass 0x01, protocol 0x00)
+    USB Audio Class version: 1.00
+    Class-specific interface descriptor subtypes: 0x01, 0x02, 0x06, 0x03, 0x02, 0x06, 0x03
+    Endpoints: 0 parsed / 0 declared
+  Interface 1, alternate setting 0: AudioStreaming (class 0x01, subclass 0x02, protocol 0x00)
+    Endpoints: 0 parsed / 0 declared
+  Interface 1, alternate setting 1: AudioStreaming (class 0x01, subclass 0x02, protocol 0x00)
+    Class-specific interface descriptor subtypes: 0x01, 0x02
+    Endpoints: 1 parsed / 1 declared
+      Endpoint 0x03 OUT: ISOCHRONOUS, SYNCHRONOUS, usage DATA, max packet 288 byte(s) (raw wMaxPacketSize 0x0120), interval 1 — candidate playback data endpoint
+  Interface 1, alternate setting 2: AudioStreaming (class 0x01, subclass 0x02, protocol 0x00)
+    Class-specific interface descriptor subtypes: 0x01, 0x02
+    Endpoints: 1 parsed / 1 declared
+      Endpoint 0x03 OUT: ISOCHRONOUS, SYNCHRONOUS, usage DATA, max packet 192 byte(s) (raw wMaxPacketSize 0x00C0), interval 1 — candidate playback data endpoint
+  Interface 2, alternate setting 0: AudioStreaming (class 0x01, subclass 0x02, protocol 0x00)
+    Endpoints: 0 parsed / 0 declared
+  Interface 2, alternate setting 1: AudioStreaming (class 0x01, subclass 0x02, protocol 0x00)
+    Class-specific interface descriptor subtypes: 0x01, 0x02
+    Endpoints: 1 parsed / 1 declared
+      Endpoint 0x83 IN: ISOCHRONOUS, SYNCHRONOUS, usage DATA, max packet 192 byte(s) (raw wMaxPacketSize 0x00C0), interval 1
+  Interface 3, alternate setting 0: HID (class 0x03, subclass 0x00, protocol 0x00)
+    Endpoints: 1 parsed / 1 declared
+      Endpoint 0x82 IN: INTERRUPT, max packet 8 byte(s) (raw wMaxPacketSize 0x0008), interval 1
+Unparsed/unknown descriptor types: 0x0B, 0x21
+
+INTERPRETATION LIMITS
+Descriptor fields are reported as advertised topology, not a tested playback configuration.
+An isochronous OUT endpoint on an AudioStreaming interface is only a candidate playback data endpoint.
+Sample-rate ranges, clock controls, and runtime feedback have not been queried.
+No interface was claimed; no configuration or alternate setting was changed.
+No endpoint transfers or USB Audio Class control requests were issued.
