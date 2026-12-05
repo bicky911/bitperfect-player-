@@ -8,7 +8,7 @@ A free, open-source **bit-perfect music player for Android and USB DACs** — in
 
 It sends your music to a USB DAC **byte-for-byte identical to the file**: no resampling, no system mixer, no software volume, no DSP. What the DAC receives is exactly what you stored.
 
-> **Status: Phase 1 (tech preview build-out).** The Gradle + Compose app shell with usbdac wiring is in the repo — see [Development setup](#development-setup-phase-1-skeleton). First USB-direct playback is the next milestone; watch the repo to follow along.
+> **Status: Phase 1 (tech preview build-out).** The app shell, usbdac wiring, and the USB device screen (enumeration + permission flow) are in the repo — see [Development setup](#development-setup-phase-1-skeleton). USB-direct PCM playback is the next milestone; watch the repo to follow along.
 
 ---
 

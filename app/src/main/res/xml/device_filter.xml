@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No filter attributes set: matches every USB device, so plugging in any
+     DAC or USB-C earphone offers to open BitPerfect Player. -->
+<resources>
+    <usb-device />
+</resources>
