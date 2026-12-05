@@ -16,7 +16,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 
 - [x] Gradle/Kotlin app shell (minSdk 29) + usbdac AAR wired in (2026-12-05: AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose; AAR wiring = `app/libs` auto-detect or GitHub Packages)
 - [x] USB enumeration + permission-flow UI (2026-12-05: live device list — vid:pid shown as the future quirk-DB key, UAC/HID tags, attach/detach handling, per-device grants)
-- [ ] Music library scan (FLAC/WAV, tags via JNI FLAC lib or ExoPlayer parsers)
+- [x] Music library scan (2026-12-05: MediaStore rows + own header parser — FLAC STREAMINFO / WAV fmt incl. EXTENSIBLE / AIFF COMM; float and unreadable files counted, not hidden; full tags land with playback)
 - [ ] PCM playback: 16/24/32-bit, all sample rates the DAC advertises
 - [ ] Per-track format switching with honest indicator (bit-perfect / resampled + why)
 - [ ] MediaSession + `mediaPlayback` foreground service + notifications
@@ -45,6 +45,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | Library scan parses file headers itself (FLAC STREAMINFO / WAV fmt / AIFF COMM) | MediaMetadataRetriever's lossless metadata is patchy and can misreport bit depth; a bit-perfect player shows header truth only. |
 | 2026-12-05 | Toolchain: AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose BOM 2026.12.00 | Mirrors usbdac's proven AGP 9.x pattern (built-in Kotlin + compose plugin); AGP 9.5.3 officially supports API 37. |
 | 2026-12-05 | License: GPL-3.0-or-later | Building on usbdac (GPL-3.0); project not business. |
 | 2026-12-05 | No app store; GitHub Releases only | Free public project, no store gates, sideload audience self-selects. |

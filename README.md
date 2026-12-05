@@ -8,7 +8,7 @@ A free, open-source **bit-perfect music player for Android and USB DACs** — in
 
 It sends your music to a USB DAC **byte-for-byte identical to the file**: no resampling, no system mixer, no software volume, no DSP. What the DAC receives is exactly what you stored.
 
-> **Status: Phase 1 (tech preview build-out).** The app shell, usbdac wiring, and the USB device screen (enumeration + permission flow) are in the repo — see [Development setup](#development-setup-phase-1-skeleton). USB-direct PCM playback is the next milestone; watch the repo to follow along.
+> **Status: Phase 1 (tech preview build-out).** The app shell, usbdac wiring, the USB device screen (enumeration + permission flow), and the music library screen (FLAC/WAV/AIFF scan — sample formats read from each file's header, not the media scanner) are in the repo — see [Development setup](#development-setup-phase-1-skeleton). USB-direct PCM playback is the next milestone; watch the repo to follow along.
 
 ---
 
