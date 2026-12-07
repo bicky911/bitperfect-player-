@@ -27,7 +27,7 @@ jobs:
         run: |
           set -e
           SDKMGR="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMGR" "platforms;android-37" > /dev/null
+          yes | "$SDKMGR" "platforms;android-37.2"
 
       - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
