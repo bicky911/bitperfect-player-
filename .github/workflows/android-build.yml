@@ -1,0 +1,58 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: assembleDebug
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android platform 37
+        run: |
+          set -e
+          SDKMGR="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" "platforms;android-37" > /dev/null
+
+      - name: Set up Gradle 9.6.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Fetch usbdac 0.2.6 AAR (SHA-256 pinned)
+        env:
+          USBDAC_SHA256: 2bbce2fd2053e10df6a673b798245039d3b5f4285d6eaa58a99a50fe860b8fd5
+        run: |
+          set -e
+          mkdir -p app/libs
+          curl -fL --retry 3 -o app/libs/usbdac-0.2.6.aar \
+            "https://github.com/johnneerdael/usbdac/releases/download/v0.2.6/usbdac-0.2.6.aar"
+          curl -fL --retry 3 -o /tmp/SHA256SUMS.txt \
+            "https://github.com/johnneerdael/usbdac/releases/download/v0.2.6/SHA256SUMS.txt"
+          grep "$USBDAC_SHA256" /tmp/SHA256SUMS.txt
+          echo "$USBDAC_SHA256  app/libs/usbdac-0.2.6.aar" | sha256sum -c -
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitperfect-player-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
