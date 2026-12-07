@@ -18,6 +18,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 - [x] USB enumeration + permission-flow UI (2026-12-05: live device list — vid:pid shown as the future quirk-DB key, UAC/HID tags, attach/detach handling, per-device grants)
 - [x] Music library scan (2026-12-05: MediaStore rows + own header parser — FLAC STREAMINFO / WAV fmt incl. EXTENSIBLE / AIFF COMM; float and unreadable files counted, not hidden; full tags land with playback)
 - [x] PCM playback over direct USB (2026-12-05: WAV path — engine claims the granted DAC, exact-rate/depth negotiation, live bit-perfect line from the library's payload audit, DAC hardware volume, seek; 16/24/32-bit at every rate the DAC advertises)
+- [x] CI: debug APK artifact on every push/PR (2026-12-07: Actions build green — usbdac AAR SHA-256 pinned, zero secrets, `compileSdk` 37.2)
 - [ ] FLAC decoding: native libFLAC via JNI vs JVM decoder — the next decision
 - [ ] Per-track format switching with honest indicator (bit-perfect / resampled + why)
 - [ ] MediaSession + `mediaPlayback` foreground service + notifications
@@ -46,6 +47,7 @@ Working plan, revised as we learn. Dates assume evenings-and-weekends pace.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | Debug APKs ship as CI artifacts (hash-pinned AAR, zero secrets); signed Release APK stays the Phase 1 milestone | Anyone can run the app with no toolchain today; Releases keep the signed/announced weight. |
 | 2026-12-05 | Playback v1: WAV-only, direct USB, exact-format negotiation, no conversion fallback | Smallest correct first leg; a DAC that cannot run the file's exact rate/depth fails with the library's own reason. Silent resampling is what this project exists to prevent (SoXR fallback is Phase 2, labeled). |
 | 2026-12-05 | Engine drives `UsbDac.open` + `negotiate` directly; `OutputSelector` deferred to Phase 2 | Route choice matters once fallback routes exist; v1 has exactly one output to be honest about. |
 | 2026-12-05 | Session opens with `requireHardwareVolume = false` | Fixed-level DACs still play; the UI states the DAC runs at its own level rather than refusing audio outright. |

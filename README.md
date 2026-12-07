@@ -8,7 +8,7 @@ A free, open-source **bit-perfect music player for Android and USB DACs** — in
 
 It sends your music to a USB DAC **byte-for-byte identical to the file**: no resampling, no system mixer, no software volume, no DSP. What the DAC receives is exactly what you stored.
 
-> **Status: Phase 1 (tech preview build-out).** The app shell, usbdac wiring, the USB device screen (enumeration + permission flow), the music library screen (FLAC/WAV/AIFF scan — sample formats read from each file's header, not the media scanner), and USB-direct PCM playback (WAV path — live bit-perfect indicator, DAC hardware volume, seek) are in the repo — see [Development setup](#development-setup-phase-1-skeleton). FLAC decoding, the MediaSession foreground service, and the first signed Release APK are the next milestones; watch the repo to follow along.
+> **Status: Phase 1 (tech preview build-out).** The app shell, usbdac wiring, the USB device screen (enumeration + permission flow), the music library screen (FLAC/WAV/AIFF scan — sample formats read from each file's header, not the media scanner), and USB-direct PCM playback (WAV path — live bit-perfect indicator, DAC hardware volume, seek) are in the repo — and every push to `main` compiles a debug APK on GitHub Actions (see [Zero-setup APK](#zero-setup-apk-ci-build)). FLAC decoding, the MediaSession foreground service, and the first signed Release APK are the next milestones; watch the repo to follow along.
 
 ---
 
@@ -43,11 +43,26 @@ The driver claims the DAC's audio-streaming interface, negotiates the exact samp
 - A **digital USB-C audio device** (DAC dongle or USB-C headphone with a built-in UAC chip)
 - FLAC / WAV files, PCM 16/24/32-bit (DSD in Phase 2)
 
+## Zero-setup APK (CI build)
+
+You don't need Android Studio to run the app: every push to `main` (and
+every PR) builds a debug APK on GitHub Actions.
+
+1. Open the **Actions** tab -> pick the latest **Android Build** run on `main`.
+2. Scroll to **Artifacts** -> download **bitperfect-player-debug-apk**.
+3. Unzip; inside is `app-debug.apk`. Install it (allow "install unknown apps"
+   once), plug in your USB DAC, play a WAV.
+
+The CI build fetches the usbdac 0.2.6 AAR from upstream and verifies it
+against a pinned SHA-256 digest before compiling -- no secrets, no local
+toolchain; the repo alone reproduces the APK. Signed Release APKs remain a
+Phase 1 milestone (ROADMAP.md).
+
 ## Development setup (Phase 1 skeleton)
 
 The app shell builds with **Android Studio** (or plain Gradle). Toolchain: **AGP 9.5.3 / Gradle 9.6.0 / Kotlin 2.4.0 / Compose BOM 2026.12.00**, mirroring the setup usbdac itself builds with (AGP 9.x line, built-in Kotlin).
 
-1. **Requirements**: Android Studio (current stable), JDK 17, Android SDK Platform 37 — the IDE offers to install missing pieces on first sync.
+1. **Requirements**: Android Studio (current stable), JDK 17, Android SDK Platform 37 (the `android-37.2` package) — the IDE offers to install missing pieces on first sync.
 
 2. **One-time wrapper restore.** The Gradle wrapper JAR is intentionally not committed (binary, generated locally). After cloning:
 
