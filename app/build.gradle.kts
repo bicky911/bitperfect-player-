@@ -7,7 +7,10 @@ plugins {
 
 android {
     namespace = "com.bicky911.bitperfectplayer"
+    // Stable API-37 platform is android-37.2; Compose 1.13 AAR metadata
+    // requires compiling against android-37.1 or later.
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.bicky911.bitperfectplayer"

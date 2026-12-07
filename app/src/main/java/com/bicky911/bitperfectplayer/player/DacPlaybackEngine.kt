@@ -386,7 +386,7 @@ class DacPlaybackEngine(
 
     /** Position/stats poll, 250 ms; also finishes drained tracks. */
     private suspend fun positionLoop() {
-        while (isActive) {
+        while (scope.isActive) {
             delay(250)
             val current = stream ?: continue
             val now = _state.value

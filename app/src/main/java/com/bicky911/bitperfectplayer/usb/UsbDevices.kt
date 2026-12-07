@@ -5,6 +5,10 @@ import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 
+/** USB AV class (audio+video composite) - 0x10; absent from UsbConstants
+ * at this SDK level, so declared here for the interface-class scan. */
+private const val USB_CLASS_AUDIO_VIDEO = 0x10
+
 /**
  * Snapshot of one attached USB device as shown on the device screen.
  *
@@ -52,7 +56,7 @@ private fun UsbManager.summarize(device: UsbDevice): UsbDeviceSummary {
         when (device.getInterface(index).interfaceClass) {
             // UAC1/UAC2/UAC3 use class 0x01; newer AV-class devices use 0x10.
             UsbConstants.USB_CLASS_AUDIO,
-            UsbConstants.USB_CLASS_AUDIO_VIDEO -> audio++
+            USB_CLASS_AUDIO_VIDEO -> audio++
             // HID interfaces carry volume/playback controls on many dongles.
             UsbConstants.USB_CLASS_HID -> hid++
         }
